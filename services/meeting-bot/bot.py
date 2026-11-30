@@ -75,11 +75,15 @@ def reply(text: str, markup: str | None = None, **params) -> None:
     log.info(f"reply sent: {api('sendMessage', **{'chat_id': CHAT_ID} | params, text=body, parse_mode='HTML')['message_id']} {text}")
 
 
-def find_image(msg: dict) -> dict | None:
+def is_media(document: dict) -> bool:
+    return document.get("mime_type", "").startswith(("audio/", "video/"))
+
+
+def find_file(msg: dict) -> dict | None:
     if "photo" in msg:
         return msg["photo"][-1]
-    document = msg.get("document", {})
-    return document if document.get("mime_type", "").startswith("image/") else None
+    document = msg.get("document")
+    return document if document and not is_media(document) else None
 
 
 def find_audio(msg: dict) -> dict | None:
@@ -152,8 +156,12 @@ def link(thread: str) -> str:
 
 
 def start_claude(args: list[str], thread: str | None) -> dict | None:
-    exists = subprocess.run(["tmux", "list-panes", "-t", BOT_WINDOW], capture_output=True).returncode == 0
-    create = ["split-window", "-d", "-t", BOT_WINDOW] if exists else ["new-window", "-d", "-t", "main:", "-n", "bot"]
+    if subprocess.run(["tmux", "list-panes", "-t", BOT_WINDOW], capture_output=True).returncode == 0:
+        create = ["split-window", "-d", "-t", BOT_WINDOW]
+    elif subprocess.run(["tmux", "has-session", "-t", "=main"], capture_output=True).returncode == 0:
+        create = ["new-window", "-d", "-t", "main:", "-n", "bot"]
+    else:
+        create = ["new-session", "-d", "-s", "main", "-n", "bot"]
     window = subprocess.run(["tmux", *create, "-c", str(BRAIN), "-P", "-F", "#{pane_id}"], capture_output=True, text=True)
     if window.returncode:
         reply(f"Could not open a tmux pane: {window.stderr.strip()}", **place(thread))
@@ -336,11 +344,12 @@ def handle(msg: dict) -> None:
     if "text" in msg:
         forward(msg)
         return
-    image = find_image(msg)
-    if image:
-        path = FILES / f"{msg['message_id']}{Path(image.get('file_name') or 'photo.jpg').suffix}"
-        download(image["file_id"], path)
-        forward(msg | {"text": f"{msg.get('caption', '')} [image: {path}]".strip()})
+    file = find_file(msg)
+    if file:
+        path = FILES / f"{msg['message_id']}{Path(file.get('file_name') or 'photo.jpg').suffix}"
+        download(file["file_id"], path)
+        kind = "image" if "photo" in msg or file.get("mime_type", "").startswith("image/") else "file"
+        forward(msg | {"text": f"{msg.get('caption', '')} [{kind}: {path}]".strip()})
         return
     media = find_audio(msg)
     if not media:
