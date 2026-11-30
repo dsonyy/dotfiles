@@ -326,6 +326,7 @@ def forward(msg: dict) -> None:
 
 
 def group(msg: dict) -> None:
+    msg = with_file(msg)
     if "text" not in msg:
         return
     name, arg = command(msg["text"])
@@ -340,16 +341,20 @@ def group(msg: dict) -> None:
     threading.Thread(target=deliver, args=(thread, PROMPT + msg["text"], msg["message_id"])).start()
 
 
+def with_file(msg: dict) -> dict:
+    file = find_file(msg)
+    if "text" in msg or not file:
+        return msg
+    path = FILES / f"{file['file_unique_id']}{Path(file.get('file_name') or 'photo.jpg').suffix}"
+    download(file["file_id"], path)
+    kind = "image" if "photo" in msg or file.get("mime_type", "").startswith("image/") else "file"
+    return msg | {"text": f"{msg.get('caption', '')} [{kind}: {path}]".strip()}
+
+
 def handle(msg: dict) -> None:
+    msg = with_file(msg)
     if "text" in msg:
         forward(msg)
-        return
-    file = find_file(msg)
-    if file:
-        path = FILES / f"{msg['message_id']}{Path(file.get('file_name') or 'photo.jpg').suffix}"
-        download(file["file_id"], path)
-        kind = "image" if "photo" in msg or file.get("mime_type", "").startswith("image/") else "file"
-        forward(msg | {"text": f"{msg.get('caption', '')} [{kind}: {path}]".strip()})
         return
     media = find_audio(msg)
     if not media:
