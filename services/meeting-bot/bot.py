@@ -410,7 +410,7 @@ def main() -> None:
         except Exception:
             log.exception("maintenance failed")
         try:
-            updates = api("getUpdates", offset=offset, timeout=60)
+            updates = api("getUpdates", offset=offset, timeout=60, allowed_updates=json.dumps(["message", "callback_query"]))
         except Exception:
             log.exception("getUpdates failed")
             time.sleep(10)
