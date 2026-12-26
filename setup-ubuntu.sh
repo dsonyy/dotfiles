@@ -9,7 +9,7 @@ sudo apt install -y curl wget git htop
 
 step "google chrome"
 if ! dpkg -l | grep -q "^ii  google-chrome-stable " &> /dev/null; then
-    curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+    curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor --yes -o /usr/share/keyrings/google-chrome.gpg
     echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
     sudo apt update && sudo apt install -y google-chrome-stable
 fi
@@ -72,7 +72,7 @@ fi
 
 step "1password"
 if ! dpkg -l | grep -q "^ii  1password " &> /dev/null; then
-    curl -fsSL https://downloads.1password.com/linux/keys/1password.asc | sudo gpg --dearmor --output /usr/share/keyrings/1password-archive-keyring.gpg
+    curl -fsSL https://downloads.1password.com/linux/keys/1password.asc | sudo gpg --dearmor --yes --output /usr/share/keyrings/1password-archive-keyring.gpg
     echo "deb [arch=amd64 signed-by=/usr/share/keyrings/1password-archive-keyring.gpg] https://downloads.1password.com/linux/debian/amd64 stable main" | sudo tee /etc/apt/sources.list.d/1password.list
     sudo apt update && sudo apt install -y 1password
 fi
@@ -160,7 +160,7 @@ npm install -g @earendil-works/pi-coding-agent
 step "wispr flow"
 sudo apt install -y python3-dbus python3-gi unzip wl-clipboard
 if [ ! -d "$HOME/repos/wispr-flow-linux" ]; then
-    git clone git@github.com:dsonyy/wispr-flow-linux.git "$HOME/repos/wispr-flow-linux"
+    git clone https://github.com/dsonyy/wispr-flow-linux.git "$HOME/repos/wispr-flow-linux"
 fi
 (cd "$HOME/repos/wispr-flow-linux" && npm install && node build.mjs && dist/wispr-flow/setup-permissions.sh)
 
@@ -168,6 +168,7 @@ fi
 ############## SETUP
 
 export DOTFILES="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$HOME/.local/bin:$PATH"
 
 step "dot symlinks"
 for f in "$DOTFILES"/dot/.[!.]* "$DOTFILES"/dot/*; do
@@ -237,11 +238,13 @@ fi
 mkdir -p "$HOME/.config/systemd/user" "$HOME/.cache/navidrome" "$HOME/data/software/navidrome"
 ln -sfnT "$DOTFILES/services/navidrome/navidrome.service" "$HOME/.config/systemd/user/navidrome.service"
 systemctl --user daemon-reload
-systemctl --user enable --now navidrome
+systemctl --user enable navidrome
+systemctl --user is-active --quiet navidrome || systemctl --user start navidrome
 
 step "webcam-alarm"
 ln -sfnT "$DOTFILES/services/webcam-alarm/webcam-alarm.service" "$HOME/.config/systemd/user/webcam-alarm.service"
 systemctl --user daemon-reload
-systemctl --user enable --now webcam-alarm
+systemctl --user enable webcam-alarm
+systemctl --user is-active --quiet webcam-alarm || systemctl --user start webcam-alarm
 
 step "DONE"
