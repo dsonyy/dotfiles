@@ -4,10 +4,15 @@ step() { printf '\033[35m%s\033[0m\n' "$1"; }
 
 ############## INSTALLATION
 
-# google chrome
-
 step "core"
 sudo apt install -y curl wget git htop
+
+step "google chrome"
+if ! dpkg -l | grep -q "^ii  google-chrome-stable " &> /dev/null; then
+    curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+    sudo apt update && sudo apt install -y google-chrome-stable
+fi
 
 step "ssh"
 if ! dpkg -l | grep openssh-server &> /dev/null; then
@@ -63,6 +68,17 @@ fi
 step "keepassxc"
 if ! dpkg -l | grep keepassxc &> /dev/null; then
     sudo apt -y install keepassxc
+fi
+
+step "1password"
+if ! dpkg -l | grep -q "^ii  1password " &> /dev/null; then
+    curl -fsSL https://downloads.1password.com/linux/keys/1password.asc | sudo gpg --dearmor --output /usr/share/keyrings/1password-archive-keyring.gpg
+    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/1password-archive-keyring.gpg] https://downloads.1password.com/linux/debian/amd64 stable main" | sudo tee /etc/apt/sources.list.d/1password.list
+    sudo mkdir -p /etc/debsig/policies/AC2D62742012EA22/
+    curl -fsSL https://downloads.1password.com/linux/debian/debsig/1password.pol | sudo tee /etc/debsig/policies/AC2D62742012EA22/1password.pol
+    sudo mkdir -p /usr/share/debsig/keyrings/AC2D62742012EA22
+    curl -fsSL https://downloads.1password.com/linux/keys/1password.asc | sudo gpg --dearmor --output /usr/share/debsig/keyrings/AC2D62742012EA22/debsig.gpg
+    sudo apt update && sudo apt install -y 1password
 fi
 
 step "gimp"
