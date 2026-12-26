@@ -1,7 +1,0 @@
-MusicFolder = "/home/dsonyy/data/music"
-DataFolder = "/home/dsonyy/data/software/navidrome"
-CacheFolder = "/home/dsonyy/.cache/navidrome"
-Address = "127.0.0.1"
-Port = 4533
-PlaylistsPath = "playlists"
-EnableInsightsCollector = false
