@@ -2,10 +2,12 @@
 
 step() { printf '\033[35m%s\033[0m\n' "$1"; }
 
+export PATH="$HOME/.local/bin:$PATH"
+
 ############## INSTALLATION
 
 step "core"
-sudo apt install -y curl wget git htop
+sudo apt install -y curl wget git htop ffmpeg
 
 step "google chrome"
 if ! dpkg -l | grep -q "^ii  google-chrome-stable " &> /dev/null; then
@@ -37,7 +39,7 @@ if ! [ -d "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" ]; then
 fi
 
 step "tmux"
-sudo apt install tmux
+sudo apt install -y tmux
 
 step "tmux plugin manager"
 if ! [ -d "$HOME/.tmux/plugins/tpm" ]; then
@@ -120,7 +122,7 @@ step "claude desktop"
 if ! dpkg -l | grep -q claude-desktop &> /dev/null; then
     sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
     echo "deb [arch=amd64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
-    sudo apt update && sudo apt install claude-desktop
+    sudo apt update && sudo apt install -y claude-desktop
 fi
 
 step "claude code"
@@ -188,7 +190,6 @@ fi
 ############## SETUP
 
 export DOTFILES="$(cd "$(dirname "$0")" && pwd)"
-export PATH="$HOME/.local/bin:$PATH"
 
 step "data directory"
 mkdir -p "$HOME/data"
