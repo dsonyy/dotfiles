@@ -4,6 +4,7 @@ worktrees
 __pycache__/
 skills/synced/
 .env
+# symlink made by the homelab setup, the tracked file is homelab/.env.example
 .env.example
 .venv/
 secrets/
