@@ -61,16 +61,6 @@
           }
         ]
       }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ -f \"$HOME/lessons/index.md\" ] && { echo 'Contents of ~/lessons/index.md (open matching lessons before starting a task):'; cat \"$HOME/lessons/index.md\"; } || true"
-          }
-        ]
-      }
     ]
   },
   "enabledPlugins": {

@@ -224,12 +224,9 @@ mkdir -p "$HOME/.pi/agent"
 ln -sfnT "$DOTFILES/config/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 ln -sfnT "$DOTFILES/config/.pi/mcp.json" "$HOME/.pi/agent/mcp.json"
 
-step "lessons - symlink"
-ln -sfnT "$HOME/brain/lessons" "$HOME/lessons"
-
 step "verify agent symlinks"
 broken=0
-for link in "$HOME/.claude/CLAUDE.md" "$HOME/.claude/skills" "$HOME/.claude/agents" "$HOME/.claude/settings.json" "$HOME/.codex/AGENTS.md" "$HOME/.codex/config.toml" "$HOME/.agents/skills" "$HOME/lessons"; do
+for link in "$HOME/.claude/CLAUDE.md" "$HOME/.claude/skills" "$HOME/.claude/agents" "$HOME/.claude/settings.json" "$HOME/.codex/AGENTS.md" "$HOME/.codex/config.toml" "$HOME/.agents/skills"; do
     if [ ! -e "$link" ]; then
         printf '\033[31mBROKEN: %s -> %s\033[0m\n' "$link" "$(readlink "$link")"
         broken=1

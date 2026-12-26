@@ -113,12 +113,9 @@ if [ -x "$CODEX" ]; then
     done
 fi
 
-step "lessons - symlink"
-link "$HOME/brain/lessons" "$HOME/lessons"
-
 step "verify claude setup"
 broken=0
-for link in "$HOME/.claude/CLAUDE.md" "$HOME/.claude/skills" "$HOME/.claude/agents" "$HOME/.claude/settings.json" "$HOME/.codex/AGENTS.md" "$HOME/.agents/skills" "$HOME/lessons"; do
+for link in "$HOME/.claude/CLAUDE.md" "$HOME/.claude/skills" "$HOME/.claude/agents" "$HOME/.claude/settings.json" "$HOME/.codex/AGENTS.md" "$HOME/.agents/skills"; do
     if [ ! -e "$link" ]; then
         printf '\033[31mBROKEN: %s -> %s\033[0m\n' "$link" "$(readlink "$link")"
         broken=1
