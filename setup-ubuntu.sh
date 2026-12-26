@@ -81,6 +81,16 @@ fi
 step "1password cli"
 sudo apt install -y 1password-cli
 
+step "shared .env"
+while [ ! -f .env ]; do
+    echo "No $PWD/.env. Log in to 1Password and put it there."
+    select answer in "try again" "skip" "stop"; do break; done || exit 1
+    case "$answer" in
+        skip) break ;;
+        stop) exit 1 ;;
+    esac
+done
+
 step "gimp"
 sudo apt install -y gimp
 
