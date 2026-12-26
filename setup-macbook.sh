@@ -69,6 +69,9 @@ if [ ! -d $DOTFILES ]; then
     git clone git@github.com:dsonyy/dotfiles.git
 fi
 
+step "data directory"
+mkdir -p "$HOME/data"
+
 step "dot symlinks"
 for f in "$DOTFILES"/dot/.[!.]* "$DOTFILES"/dot/*; do
     [ -e "$f" ] || continue
