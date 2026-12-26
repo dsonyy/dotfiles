@@ -76,6 +76,9 @@ if ! dpkg -l | grep -q "^ii  1password " &> /dev/null; then
     sudo apt update && sudo apt install -y 1password
 fi
 
+step "1password cli"
+sudo apt install -y 1password-cli
+
 step "gimp"
 sudo apt install -y gimp
 
