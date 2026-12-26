@@ -167,11 +167,9 @@ if ! command -v just &> /dev/null; then
 fi
 
 step "wispr flow"
-sudo apt install -y python3-dbus python3-gi unzip wl-clipboard
-if [ ! -d "$HOME/repos/wispr-flow-linux" ]; then
-    git clone https://github.com/dsonyy/wispr-flow-linux.git "$HOME/repos/wispr-flow-linux"
+if [ ! -x "$HOME/.local/bin/wispr-flow" ]; then
+    curl -fsSL https://dl.wisprflow.com/linux/install.sh | bash
 fi
-(cd "$HOME/repos/wispr-flow-linux" && npm install && node build.mjs && dist/wispr-flow/setup-permissions.sh)
 
 step "kk"
 if [ ! -d "$HOME/repos/kk" ]; then
