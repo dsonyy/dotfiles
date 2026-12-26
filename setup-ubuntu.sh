@@ -166,6 +166,10 @@ if ! command -v just &> /dev/null; then
     sudo apt install -y just
 fi
 
+step "docker"
+sudo apt install -y docker.io docker-compose-v2
+sudo usermod -aG docker "$USER"
+
 step "wispr flow"
 if [ ! -x "$HOME/.local/bin/wispr-flow" ]; then
     curl -fsSL https://dl.wisprflow.com/linux/install.sh | bash
