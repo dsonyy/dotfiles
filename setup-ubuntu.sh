@@ -17,7 +17,6 @@ fi
 step "ssh"
 if ! dpkg -l | grep openssh-server &> /dev/null; then
 	sudo apt install -y openssh-server
-	sudo systemctl enable --now ssh
 fi
 
 step "zsh"
@@ -157,12 +156,28 @@ nvm install 24
 step "pi"
 npm install -g @earendil-works/pi-coding-agent
 
+step "go"
+if ! command -v go &> /dev/null; then
+    sudo snap install go --classic
+fi
+
+step "just"
+if ! command -v just &> /dev/null; then
+    sudo apt install -y just
+fi
+
 step "wispr flow"
 sudo apt install -y python3-dbus python3-gi unzip wl-clipboard
 if [ ! -d "$HOME/repos/wispr-flow-linux" ]; then
     git clone https://github.com/dsonyy/wispr-flow-linux.git "$HOME/repos/wispr-flow-linux"
 fi
 (cd "$HOME/repos/wispr-flow-linux" && npm install && node build.mjs && dist/wispr-flow/setup-permissions.sh)
+
+step "kk"
+if [ ! -d "$HOME/repos/kk" ]; then
+    git clone https://github.com/dsonyy/kk.git "$HOME/repos/kk"
+fi
+(cd "$HOME/repos/kk" && just install)
 
 
 ############## SETUP
