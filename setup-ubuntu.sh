@@ -171,6 +171,9 @@ nvm install 24
 step "pi"
 npm install -g @earendil-works/pi-coding-agent
 
+step "obsidian headless"
+npm install -g obsidian-headless
+
 step "go"
 if ! command -v go &> /dev/null; then
     sudo snap install go --classic
