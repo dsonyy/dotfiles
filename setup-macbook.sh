@@ -81,13 +81,6 @@ done
 step "tmux plugins"
 $HOME/.tmux/plugins/tpm/bin/install_plugins
 
-step "tmux main session"
-if [ ! -e "$HOME/.local/share/tmux/resurrect/last" ] && [ ! -e "$HOME/.tmux/resurrect/last" ]; then
-    tmux new-session -d -s main
-    tmux run-shell "$HOME/.tmux/plugins/tmux-resurrect/scripts/save.sh"
-    tmux kill-session -t main
-fi
-
 step "claude code - symlinks"
 mkdir -p $HOME/.claude
 link $DOTFILES/config/AGENTS.md $HOME/.claude/CLAUDE.md

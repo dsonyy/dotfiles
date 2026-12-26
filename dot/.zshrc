@@ -108,7 +108,7 @@ if [[ -o interactive ]] && [[ -z "$TMUX" ]] && command -v tmux >/dev/null 2>&1; 
         [ "$(tmux list-sessions | wc -l)" -gt 1 ] && tmux kill-session -t __bootstrap
     fi
 
-    tmux attach -t main
+    tmux new-session -A -s main
 fi
 
 # opencode
