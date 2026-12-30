@@ -28,6 +28,7 @@
     "defaultMode": "bypassPermissions"
   },
   "model": "opus",
+  "cleanupPeriodDays": 3650,
   "enableAllProjectMcpServers": true,
   "hooks": {
     "Notification": [
