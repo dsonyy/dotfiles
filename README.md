@@ -17,6 +17,14 @@ feels like mine.
 `setup.sh` dispatches to `setup-ubuntu.sh` or `setup-macbook.sh`. Run it again
 after moving a tool; it is safe to re-run.
 
+Windows 11 gets only the dual-boot clock fix and an SSH server with key login.
+In PowerShell as administrator:
+
+```powershell
+irm https://raw.githubusercontent.com/dsonyy/dotfiles/main/setup-windows.ps1 -OutFile $env:TEMP\setup-windows.ps1
+powershell -ExecutionPolicy Bypass -File $env:TEMP\setup-windows.ps1
+```
+
 ## What's inside
 
 - **shell, editor and CLI config**, symlinked into place from this repo
